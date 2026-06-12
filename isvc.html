@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账号密码查看复制</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: #f5f7fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+        }
+        .box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            gap: 10px;
+        }
+        .label {
+            width: 60px;
+            color: #666;
+            font-size: 16px;
+        }
+        .input-box {
+            flex: 1;
+            position: relative;
+        }
+        .pwd-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #409eff;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .btn:hover {
+            background: #337ecc;
+        }
+        .tip {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #999;
+        }
+        /* 新增提示样式 */
+        .verify-tip {
+            margin: 25px 0;
+            padding: 12px;
+            background: #fff7e6;
+            border: 1px solid #ffd591;
+            border-radius: 6px;
+            color: #d48806;
+            text-align: center;
+            font-size: 14px;
+        }
+        .qq-group {
+            margin-top: 40px;
+            text-align: center;
+        }
+        .qq-group a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: #12B7F5;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .qq-group a:hover {
+            background: #0ea6df;
+        }
+        .copy-success {
+            color: #67c23a !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>账号信息</h2>
+
+        <!-- 账号区域 -->
+        <div class="item">
+            <span class="label">账号</span>
+            <div class="input-box">
+                <input class="pwd-input" id="account" type="password" value="1375760004@qq.com" readonly>
+            </div>
+            <button class="btn" onclick="copyText('account', this)">复制</button>
+        </div>
+
+        <!-- 密码区域 -->
+        <div class="item">
+            <span class="label">密码</span>
+            <div class="input-box">
+                <input class="pwd-input" id="pwd" type="password" value="Qa.7654321" readonly>
+            </div>
+            <button class="btn" onclick="copyText('pwd', this)">复制</button>
+        </div>
+        <div class="tip">点击输入框可显示/隐藏内容</div>
+
+        <!-- 双重验证提示 -->
+        <div class="verify-tip">
+            登录如需双重验证，请联系客服获取
+        </div>
+
+        <!-- QQ群区域 -->
+        <div class="qq-group">
+            <h3>问题咨询 & 交流群</h3>
+            <a href="https://qm.qq.com/cgi-bin/qm/qr?k=870925274" target="_blank">
+                点击加入QQ群：870925274
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 点击切换 明文/密文
+        const inputs = document.querySelectorAll('.pwd-input');
+        inputs.forEach(input => {
+            input.addEventListener('click', function(){
+                this.type = this.type === 'password' ? 'text' : 'password';
+            })
+        })
+
+        // 一键复制功能
+        function copyText(id, btn) {
+            const el = document.getElementById(id);
+            el.select();
+            document.execCommand("copy");
+            let oldText = btn.innerText;
+            btn.innerText = "复制成功";
+            btn.classList.add('copy-success');
+            setTimeout(()=>{
+                btn.innerText = oldText;
+                btn.classList.remove('copy-success');
+            }, 1500)
+        }
+    </script>
+</body>
+</html>
